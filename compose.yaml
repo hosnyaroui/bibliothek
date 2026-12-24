@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: bibliothek
+      MYSQL_USER: bibliothek
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Bitte .env anlegen, siehe .env.example}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - daten:/var/lib/mysql
+volumes:
+  daten:
